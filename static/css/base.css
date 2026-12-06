@@ -1,0 +1,3 @@
+:root{--navy:#050b1f;--ocean:#0a2a6b;--cyan:#19d3ff;--turq:#2ff3e0;--white:#fff;--greyblue:#7f93b5}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font-family:system-ui,sans-serif}
+.stub{padding:4rem}.stub h1{color:var(--cyan);letter-spacing:.2em}

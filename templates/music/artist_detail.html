@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ artist.label }} · VELVET BLUE{% endblock %}
+{% block page_id %}artist{% endblock %}
+{% block content %}
+{{ tracks_json|json_script:"page-tracks" }}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Artist</p>
+  <h1 class="hero" data-echo="{{ artist.label }}" style="--len:18">{{ artist.label }}</h1>
+  <p class="sub">{{ tracks|length }} track{{ tracks|length|pluralize }} · {{ albums|length }} album{{ albums|length|pluralize }} · {{ total_duration }}</p>
+  <div class="btn-row">
+    <button class="btn" type="button" data-act="play-all"><svg class="ico ico--fill"><use href="#i-play"/></svg>Play all</button>
+    <button class="btn btn--ghost" type="button" data-act="shuffle-all"><svg class="ico"><use href="#i-shuffle"/></svg>Shuffle</button>
+  </div>
+</header>
+{% if albums %}<h2 class="stitle" data-reveal>Albums</h2><div class="grid">{% for a in albums %}{% include "partials/_albumcard.html" %}{% endfor %}</div>{% endif %}
+<h2 class="stitle" data-reveal>Tracks</h2>
+<div class="tlist" role="list" data-tracklist>{% include "partials/_rows.html" %}</div>
+{% if related %}<h2 class="stitle" data-reveal>Related music</h2>
+<div class="shelf" data-shelf="related">{% for t in related %}
+  <div class="tcard" data-id="{{ t.id }}" role="button" tabindex="0" aria-label="Play {{ t.title }}"><div class="card__art"><img src="{{ t.thumb_url }}" width="168" height="168" loading="lazy" decoding="async" alt=""></div><div class="card__t">{{ t.title }}</div><div class="card__s">{{ t.artist.label }}</div></div>{% endfor %}</div>{% endif %}
+{% endblock %}

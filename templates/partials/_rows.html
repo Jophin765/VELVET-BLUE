@@ -1,0 +1,26 @@
+{% load music_extras %}
+{% for t in tracks %}
+<div class="trow" role="listitem" data-id="{{ t.id }}"{% if playlist %} draggable="true"{% endif %}>
+  <button class="trow__idx" type="button" data-act="play" aria-label="Play {{ t.title }}">
+    <span class="n">{{ forloop.counter }}</span><svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <img class="trow__art" src="{{ t.thumb_url }}" width="48" height="48" loading="lazy" decoding="async" alt="">
+  <div class="trow__main">
+    <span class="trow__title">{{ t.title }}</span>
+    <a class="trow__artist{% if t.artist.is_unknown %} missing{% endif %}" href="{% url 'music:artist_detail' t.artist_id %}">{{ t.artist.label }}</a>
+  </div>
+  {% if t.album_id %}<a class="trow__album{% if t.album.is_unknown %} missing{% endif %}" href="{% url 'music:album_detail' t.album_id %}">{{ t.album.label }}</a>{% else %}<span class="trow__album"></span>{% endif %}
+  <span class="trow__time">{{ t.duration|dur }}</span>
+  <div class="trow__act">
+    {% if playlist %}
+    <button class="iconbtn" type="button" data-act="up" aria-label="Move up"><svg class="ico"><use href="#i-up"/></svg></button>
+    <button class="iconbtn" type="button" data-act="down" aria-label="Move down"><svg class="ico"><use href="#i-down"/></svg></button>
+    <button class="iconbtn" type="button" data-act="remove" aria-label="Remove from playlist"><svg class="ico"><use href="#i-trash"/></svg></button>
+    <span class="iconbtn grip" aria-hidden="true"><svg class="ico"><use href="#i-grip"/></svg></span>
+    {% endif %}
+    <button class="iconbtn{% if t.is_fav %} is-fav{% endif %}" type="button" data-act="fav" data-fav-id="{{ t.id }}" aria-pressed="{% if t.is_fav %}true{% else %}false{% endif %}" aria-label="Favourite"><svg class="ico"><use href="#i-heart"/></svg></button>
+    <button class="iconbtn" type="button" data-act="menu" aria-haspopup="menu" aria-label="More actions for {{ t.title }}"><svg class="ico ico--fill"><use href="#i-more"/></svg></button>
+  </div>
+</div>
+{% endfor %}

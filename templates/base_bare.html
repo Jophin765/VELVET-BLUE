@@ -1,0 +1,17 @@
+{% extends "base_root.html" %}
+{% load static %}
+{% block body %}
+<div class="bgfx" aria-hidden="true">
+  <video id="bgvideo" class="bgvideo" muted loop playsinline autoplay preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" poster="{% static 'video/persona3-poster.jpg' %}" data-src="{% static 'video/persona-3-reload-dark-hour-silence-3840x2160.mp4' %}" data-src-lite="{% static 'video/persona-3-reload-dark-hour-silence-1080p.mp4' %}"></video>
+  <i class="bgshade"></i><i class="glow"></i><i class="vig"></i>
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+{% block bare %}{% endblock %}
+{{ boot|json_script:"vb-boot" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/gsap.min.js' %}"></script>
+<script src="{% static 'js/particles.js' %}"></script>
+<script src="{% static 'js/bg.js' %}"></script>
+<script src="{% static 'js/bare.js' %}"></script>
+{% endblock %}

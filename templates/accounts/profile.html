@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Profile · VELVET BLUE{% endblock %}
+{% block page_id %}profile{% endblock %}
+{% block content %}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Personal</p>
+  <h1 class="hero" data-echo="Profile" style="--len:7">Profile</h1>
+</header>
+<div class="prof" data-reveal>
+  <section class="prof__card">
+    <div class="avatar avatar--xl"><img src="{{ prof.avatar_url }}" alt="Your avatar" width="256" height="256" data-prof-avatar></div>
+    <h2 class="prof__name" data-prof-name>{{ prof.name }}</h2>
+    <p class="prof__user">@{{ request.user.get_username }}</p>
+    {% if prof.bio %}<p class="prof__bio">{{ prof.bio }}</p>{% else %}<p class="prof__bio prof__bio--none">No bio yet. Add one in Edit profile.</p>{% endif %}
+    <p class="prof__joined">Member since {{ joined|date:"j F Y" }}</p>
+    <dl class="prof__stats">
+      <div><dt>Listening time</dt><dd data-lifetime="{{ summary.totals.lifetime_ms }}">–</dd></div>
+      <div><dt>Songs played</dt><dd>{{ summary.totals.songs_played }}</dd></div>
+      <div><dt>Favourite genre</dt><dd>{{ summary.highlights.top_genre.genre|default:"–" }}</dd></div>
+      <div><dt>Most-played artist</dt><dd>{{ summary.highlights.top_artist.artist|default:"–" }}</dd></div>
+      <div><dt>Most-played song</dt><dd>{{ summary.highlights.top_song.title|default:"–" }}</dd></div>
+    </dl>
+  </section>
+  <form class="panelbox prof__edit" method="post" action="{% url 'profile:update' %}" enctype="multipart/form-data" data-prof-form>
+    {% csrf_token %}
+    <h2 class="stitle">Edit profile</h2>
+    <div class="field"><label for="p-name">Display name</label><input id="p-name" name="display_name" maxlength="60" value="{{ prof.display_name }}" placeholder="{{ request.user.get_username }}" autocomplete="off"></div>
+    <div class="field"><label for="p-bio">Bio <span class="prof__count" data-bio-count>{{ prof.bio|length }}/{{ max_bio }}</span></label><textarea id="p-bio" name="bio" rows="3" maxlength="{{ max_bio }}" placeholder="A line about your taste in music">{{ prof.bio }}</textarea></div>
+    <fieldset class="avatars"><legend>Avatar</legend>
+      <div class="avatars__grid" role="radiogroup" aria-label="Choose an avatar">
+        {% for key, label in presets %}<label class="avatars__opt"><input type="radio" name="avatar_choice" value="preset:{{ key }}"{% if prof.avatar_mode == 'preset' and prof.avatar_preset == key %} checked{% endif %}><img src="{% static 'img/avatars/' %}{{ key }}.svg" alt="{{ label }}" width="72" height="72"><span>{{ label }}</span></label>{% endfor %}
+        {% if has_custom %}<label class="avatars__opt"><input type="radio" name="avatar_choice" value="custom"{% if prof.avatar_mode == 'custom' %} checked{% endif %}><img src="{% url 'profile:avatar' %}?v={{ prof.updated_at|date:'U' }}" alt="Your uploaded picture" width="72" height="72"><span>My picture</span></label>{% endif %}
+      </div>
+    </fieldset>
+    <div class="field"><label for="p-file">Profile picture</label>
+      <input id="p-file" type="file" name="avatar_file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-prof-file>
+      <p class="vv__meta">JPG, PNG or WebP, up to {{ max_avatar_mb|floatformat:"-1" }} MB. You can position and zoom it before saving.</p>
+      <p class="vv__meta" data-prof-info aria-live="polite"></p>
+      <img class="prof__preview" data-prof-preview alt="Preview of the new picture" hidden width="120" height="120">
+    </div>
+    {% if has_custom or prof.avatar_preset != 'velvet' %}<label class="check"><input type="checkbox" name="remove_avatar"> {% if has_custom %}Remove my picture and restore the default avatar{% else %}Restore the default avatar{% endif %}</label>{% endif %}
+    <div class="btn-row"><button class="btn" type="submit">Save profile</button></div>
+  </form>
+</div>
+{% endblock %}

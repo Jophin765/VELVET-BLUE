@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Artists · VELVET BLUE{% endblock %}
+{% block page_id %}artists{% endblock %}
+{% block content %}
+<header class="phead" data-reveal><p class="eyebrow">Browse</p><h1 class="hero" data-echo="Artists" style="--len:7">Artists</h1></header>
+{% if artists %}<div class="grid grid--wide">
+{% for a in artists %}
+<a class="acard" href="{% url 'music:artist_detail' a.pk %}" data-reveal-item>
+  <div class="acard__art"><img src="{% if a.cover %}{{ a.cover.thumb_url }}{% endif %}" width="260" height="260" loading="lazy" decoding="async" alt=""></div>
+  <div class="acard__t{% if a.is_unknown %} missing{% endif %}">{{ a.label }}</div><div class="acard__s">{{ a.n_tracks }} track{{ a.n_tracks|pluralize }}</div>
+</a>{% endfor %}</div>{% else %}<div class="empty"><h2>No artists</h2><p>Artists appear automatically from your uploads.</p></div>{% endif %}
+{% endblock %}

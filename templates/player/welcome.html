@@ -1,0 +1,13 @@
+{% extends "base_bare.html" %}
+{% block title %}VELVET BLUE{% endblock %}
+{% block bare %}
+<main class="welcome" data-welcome data-next="{% url 'player:home' %}">
+  <i class="welcome__band" aria-hidden="true"></i><i class="welcome__band" aria-hidden="true"></i><i class="welcome__band" aria-hidden="true"></i><i class="welcome__band" aria-hidden="true"></i>
+  <div>
+    <h1 class="welcome__title" aria-label="Velvet Blue"><span class="row" aria-hidden="true" data-split>Velvet</span><span class="row" aria-hidden="true" data-split>Blue</span></h1>
+    <p class="welcome__tag">Your music &middot; Your universe</p>
+    <div class="welcome__cta"><a class="btn" id="enter" href="{% url 'player:home' %}">{% if user.is_authenticated %}Enter{% else %}Sign in{% endif %}</a></div>
+    <p class="welcome__hint">Press any key</p>
+  </div>
+</main>
+{% endblock %}

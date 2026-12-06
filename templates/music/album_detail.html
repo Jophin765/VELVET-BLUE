@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ album.label }} · VELVET BLUE{% endblock %}
+{% block page_id %}album{% endblock %}
+{% block content %}
+{{ tracks_json|json_script:"page-tracks" }}
+<header class="dhead" data-reveal>
+  <div class="dhead__art"><img src="{{ album.art_url }}" width="320" height="320" alt="Artwork for {{ album.title }}"></div>
+  <div>
+    <p class="eyebrow">Album</p>
+    <h1 class="hero" data-echo="{{ album.label }}" style="font-size:clamp(2.6rem,7vw,6rem)">{{ album.label }}</h1>
+    <p class="sub"><a class="{% if album.artist.is_unknown %}missing{% endif %}" href="{% url 'music:artist_detail' album.artist_id %}">{{ album.artist.label }}</a>{% if album.year %} · {{ album.year }}{% endif %} · {{ tracks|length }} track{{ tracks|length|pluralize }} · {{ total_duration }}</p>
+    <div class="btn-row">
+      <button class="btn" type="button" data-act="play-all"><svg class="ico ico--fill"><use href="#i-play"/></svg>Play album</button>
+      <button class="btn btn--ghost" type="button" data-act="shuffle-all"><svg class="ico"><use href="#i-shuffle"/></svg>Shuffle</button>
+      <button class="btn btn--ghost" type="button" data-act="add-all"><svg class="ico"><use href="#i-plus"/></svg>Add to playlist</button>
+    </div>
+  </div>
+</header>
+<div class="tlist" role="list" data-tracklist>{% include "partials/_rows.html" %}</div>
+{% if more_albums %}<h2 class="stitle" data-reveal>More from {{ album.artist.label }}</h2>
+<div class="grid">{% for a in more_albums %}{% include "partials/_albumcard.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

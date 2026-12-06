@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Library · VELVET BLUE{% endblock %}
+{% block page_id %}library{% endblock %}
+{% block content %}
+{{ tracks_json|json_script:"page-tracks" }}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Your collection</p>
+  <h1 class="hero" data-echo="Library" style="--len:7">Library</h1>
+  <p class="sub">{{ tracks|length }} track{{ tracks|length|pluralize }} · {{ total_duration }}</p>
+</header>
+{% if library_empty %}
+<div class="empty" data-reveal><h2>Nothing here yet</h2><p>Upload your own music to build the library.</p>
+  <div class="btn-row" style="justify-content:center"><a class="btn btn--ghost" href="{% url 'music:visuals' %}">Visuals library</a><a class="btn" href="{% url 'music:upload' %}">Upload music</a></div></div>
+{% else %}
+<form class="toolbar" method="get" role="search" data-live data-reveal>
+  <label class="search"><span class="sr">Search songs</span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+    <input type="search" name="q" value="{{ q }}" placeholder="Search title, artist or album" autocomplete="off"></label>
+  <select name="sort" aria-label="Sort by">
+    <option value="recent"{% if sort == "recent" %} selected{% endif %}>Recently added</option>
+    <option value="title"{% if sort == "title" %} selected{% endif %}>Title A–Z</option>
+    <option value="artist"{% if sort == "artist" %} selected{% endif %}>Artist A–Z</option>
+  </select>
+  <select name="artist" aria-label="Filter by artist"><option value="">All artists</option>
+    {% for a in artists %}<option value="{{ a.id }}"{% if a.id == artist_id %} selected{% endif %}>{{ a.name }}</option>{% endfor %}</select>
+  <select name="album" aria-label="Filter by album"><option value="">All albums</option>
+    {% for a in albums %}<option value="{{ a.id }}"{% if a.id == album_id %} selected{% endif %}>{{ a.title }}</option>{% endfor %}</select>
+  <button class="btn btn--ghost" type="submit">Search</button>
+</form>
+{% if tracks %}
+<div class="btn-row" style="margin:0 0 1rem" data-reveal>
+  <button class="btn" type="button" data-act="play-all"><svg class="ico ico--fill"><use href="#i-play"/></svg>Play all</button>
+  <button class="btn btn--ghost" type="button" data-act="shuffle-all"><svg class="ico"><use href="#i-shuffle"/></svg>Shuffle</button>
+  <button class="btn btn--ghost" type="button" data-act="add-all"><svg class="ico"><use href="#i-plus"/></svg>Add to playlist</button>
+</div>
+<div class="tlist" role="list" data-tracklist>{% include "partials/_rows.html" %}</div>
+{% else %}
+<div class="empty"><h2>No matches</h2><p>Try a different search or clear the filters.</p></div>
+{% endif %}
+{% endif %}
+{% endblock %}

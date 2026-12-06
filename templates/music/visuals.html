@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Visuals · VELVET BLUE{% endblock %}
+{% block page_id %}visuals{% endblock %}
+{% block content %}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Personal music videos</p>
+  <h1 class="hero" data-echo="Visuals" style="--len:7">Visuals</h1>
+  <p class="sub"><b>Remove from song</b> only unplugs a video (the file stays here). <b>Delete file</b> permanently erases it and always asks first.</p>
+</header>
+<div data-vis data-max-mb="{{ max_video_mb }}">
+<h2 class="stitle">Songs with a visual</h2>
+{% if assigned %}
+<div class="vis__list" role="list">
+  {% for t, a, is_shared, others in assigned %}
+  <article class="vis__row" role="listitem" data-track="{{ t.pk }}" data-asset="{{ a.pk }}" data-title="{{ t.title }}"{% if is_shared %} data-shared="1"{% endif %}>
+    <video class="vis__prev" src="{% url 'music:visual_file' a.pk %}" muted loop playsinline preload="metadata" aria-label="Preview of the video for {{ t.title }}"></video>
+    <div class="vis__info">
+      <h3>{{ t.title }}</h3><p>{{ t.artist.name }}</p>
+      <p class="vis__meta"><b>Video</b> · {{ a.summary }}</p>
+      {% if is_shared %}<p class="vis__warn">Also used by: {{ others|join:", " }}</p>{% endif %}
+    </div>
+    <div class="vis__act">
+      <button class="btn btn--ghost" type="button" data-v="preview">Preview</button>
+      <label class="btn btn--ghost vis__file">Replace…<input type="file" accept="video/mp4,video/webm,.mp4,.webm" data-v="replace" hidden></label>
+      <button class="btn btn--ghost" type="button" data-v="remove">Remove from song</button>
+      <button class="btn btn--danger" type="button" data-v="delete">Delete file…</button>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}<div class="empty"><h2>No song has a personal video</h2><p>Attach one from a song's <i>Edit details</i> page, or use "Replace…" here after a video exists.</p></div>{% endif %}
+
+<h2 class="stitle" style="margin-top:2rem">Unassigned visuals (files kept)</h2>
+{% if free %}
+<div class="vis__list" role="list">
+  {% for a in free %}
+  <article class="vis__row" role="listitem" data-asset="{{ a.pk }}" data-title="{{ a.original_name|default:'this video' }}">
+    <video class="vis__prev" src="{% url 'music:visual_file' a.pk %}" muted loop playsinline preload="metadata" aria-label="Preview of an unassigned video"></video>
+    <div class="vis__info"><h3>{{ a.original_name|default:"Video" }}</h3><p class="vis__meta"><b>Video</b> · {{ a.summary }}</p><p class="vis__meta">Not used by any song</p></div>
+    <div class="vis__act">
+      <button class="btn btn--ghost" type="button" data-v="preview">Preview</button>
+      <select data-v="pick" aria-label="Song to assign to"><option value="">Assign to song…</option>{% for t in tracks %}<option value="{{ t.pk }}">{{ t.title }}</option>{% endfor %}</select>
+      <button class="btn" type="button" data-v="assign">Assign</button>
+      <button class="btn btn--danger" type="button" data-v="delete">Delete file…</button>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}<div class="empty"><h2>Nothing kept aside</h2><p>Videos you remove from a song or replace will wait here until you delete them.</p></div>{% endif %}
+</div>
+{% endblock %}

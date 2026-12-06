@@ -1,0 +1,4 @@
+<a class="card" href="{% url 'music:album_detail' a.pk %}" data-reveal-item>
+  <div class="card__art"><img src="{{ a.thumb_url }}" width="220" height="220" loading="lazy" decoding="async" alt=""></div>
+  <div class="card__t{% if a.is_unknown %} missing{% endif %}">{{ a.label }}</div><div class="card__s{% if a.artist.is_unknown %} missing{% endif %}">{{ a.artist.label }}{% if a.year %} · {{ a.year }}{% endif %}</div>
+</a>

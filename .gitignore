@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+staticfiles/
+node_modules/
+media/music/*
+media/artwork/*
+media/lyrics/*
+media/videos/*
+!media/*/.gitkeep
+
+# Build output is generated, never committed.
+dist/
+build/
+# Compiled installers: local build artifacts, and the private one contains the optional clip.
+desktop/Output/
+# Release archives produced by scripts/make_source_zip.py.
+release/
+# Tool/session state.
+.freebuff/
+
+# Deliberately not part of the app or its source: supplied separately, never bundled, never redistributed.
+Persona 3 Reload Opening*.mp4
+static/video/velvet-easter-egg.mp4
+static/video/velvet-easter-egg.webm

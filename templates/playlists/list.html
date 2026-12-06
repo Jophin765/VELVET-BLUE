@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Playlists · VELVET BLUE{% endblock %}
+{% block page_id %}playlists{% endblock %}
+{% block content %}
+<header class="phead" data-reveal><p class="eyebrow">Curate</p><h1 class="hero" data-echo="Playlists" style="--len:9">Playlists</h1></header>
+<form method="post" action="{% url 'playlists:create' %}" class="inline" data-reveal>{% csrf_token %}
+  <input name="name" placeholder="New playlist name" maxlength="120" required aria-label="New playlist name">
+  <button class="btn" type="submit"><svg class="ico"><use href="#i-plus"/></svg>Create</button>
+</form>
+<div class="grid" style="margin-top:2rem">
+{% for p in playlists %}
+  <a class="pcard" href="{% url 'playlists:detail' p.pk %}" data-n="{{ p.n }}" data-reveal-item>{% if p.cover %}<img class="pcard__img" src="{{ p.cover }}" width="300" height="200" loading="lazy" decoding="async" alt="">{% endif %}<b>{{ p.name }}</b><span>{{ p.n }} track{{ p.n|pluralize }}</span></a>
+{% empty %}
+  <div class="empty" style="grid-column:1/-1"><h2>No playlists yet</h2><p>Create one above, then add songs from anywhere in the app.</p></div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load music_extras %}
+{% block title %}Home · VELVET BLUE{% endblock %}
+{% block page_id %}home{% endblock %}
+{% block content %}
+{{ tracks_json|json_script:"page-tracks" }}
+<section class="darkhour" aria-labelledby="dh-title">
+  <div class="dh__geo" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
+  <p class="eyebrow dh__eyebrow" data-dh-fade>Velvet Blue</p>
+  <h1 class="dh__title" id="dh-title" aria-label="The dark hour awaits.">
+    <span class="dh__row" aria-hidden="true"><span class="dh__echo">The dark hour</span><span class="w">The</span> <span class="w">dark</span> <span class="w">hour</span></span>
+    <span class="dh__row dh__row--blue" aria-hidden="true"><span class="dh__echo">Awaits.</span><span class="w">Awaits.</span></span>
+  </h1>
+  <div class="stats" data-dh-fade>
+    <div class="stat"><b>{{ stats.tracks }}</b><span>Tracks</span></div>
+    <div class="stat"><b>{{ stats.artists }}</b><span>Artists</span></div>
+    <div class="stat"><b>{{ stats.time }}</b><span>Of music</span></div>
+    <div class="stat"><b>{{ stats.favs }}</b><span>Favourites</span></div>
+  </div>
+</section>
+
+{% if not stats.tracks %}
+<div class="empty" data-reveal><h2>Your library is empty</h2><p>Upload MP3, WAV, FLAC, M4A or OGG files to begin.</p>
+  <div class="btn-row" style="justify-content:center"><a class="btn" href="{% url 'music:upload' %}">Upload music</a></div></div>
+{% else %}
+{% if featured %}
+<section class="feature" data-reveal aria-label="Featured track">
+  <div class="feature__art"><img src="{{ featured.art_url }}" width="340" height="340" alt=""></div>
+  <div>
+    <p class="eyebrow">Featured</p>
+    <h2>{{ featured.title }}</h2>
+    <p class="sub">{{ featured.artist.label }}{% if featured.album_id %} · {{ featured.album.label }}{% endif %}</p>
+    <div class="btn-row">
+      <button class="btn" type="button" data-act="play-one" data-id="{{ featured.id }}"><svg class="ico ico--fill"><use href="#i-play"/></svg>Play</button>
+      <button class="iconbtn{% if featured.is_fav %} is-fav{% endif %}" type="button" data-act="fav" data-fav-id="{{ featured.id }}" aria-pressed="{% if featured.is_fav %}true{% else %}false{% endif %}" aria-label="Favourite"><svg class="ico"><use href="#i-heart"/></svg></button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="btn-row" data-reveal>
+  <a class="btn btn--ghost" href="{% url 'music:library' %}">Library</a>
+  <a class="btn btn--ghost" href="{% url 'music:albums' %}">Albums</a>
+  <a class="btn btn--ghost" href="{% url 'music:artists' %}">Artists</a>
+  <a class="btn btn--ghost" href="{% url 'playlists:list' %}">Playlists</a>
+  <a class="btn btn--ghost" href="{% url 'music:upload' %}">Upload</a>
+</div>
+
+{% include "partials/_shelf.html" with title="Recently played" items=recently_played key="played" %}
+{% include "partials/_shelf.html" with title="Recently added" items=recently_added key="added" %}
+{% include "partials/_shelf.html" with title="Favourites" items=favourites key="favs" %}
+{% if albums %}
+<h2 class="stitle" data-reveal>Albums <a href="{% url 'music:albums' %}">See all</a></h2>
+<div class="grid">{% for a in albums %}{% include "partials/_albumcard.html" %}{% endfor %}</div>
+{% endif %}
+{% endif %}
+{% endblock %}

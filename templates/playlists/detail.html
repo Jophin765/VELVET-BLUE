@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ playlist.name }} · VELVET BLUE{% endblock %}
+{% block page_id %}playlist{% endblock %}
+{% block content %}
+{{ tracks_json|json_script:"page-tracks" }}
+<header class="phead" data-reveal data-playlist-id="{{ playlist.pk }}" id="plhead">
+  <p class="eyebrow">Playlist</p>
+  <h1 class="hero" data-echo="{{ playlist.name }}" style="font-size:clamp(2.6rem,8vw,6.5rem)">{{ playlist.name }}</h1>
+  <p class="sub">{{ tracks|length }} track{{ tracks|length|pluralize }} · {{ total_duration }}</p>
+  <div class="btn-row">
+    {% if tracks %}<button class="btn" type="button" data-act="play-all"><svg class="ico ico--fill"><use href="#i-play"/></svg>Play</button>
+    <button class="btn btn--ghost" type="button" data-act="shuffle-all"><svg class="ico"><use href="#i-shuffle"/></svg>Shuffle</button>{% endif %}
+    <form method="post" action="{% url 'playlists:delete' playlist.pk %}" data-confirm="Delete this playlist? Your tracks stay in the library.">{% csrf_token %}
+      <button class="btn btn--ghost" type="submit"><svg class="ico"><use href="#i-trash"/></svg>Delete</button></form>
+  </div>
+  <details class="rename"><summary>Rename</summary>
+    <form method="post" action="{% url 'playlists:rename' playlist.pk %}" class="inline" style="margin-top:.6rem">{% csrf_token %}
+      <input name="name" value="{{ playlist.name }}" maxlength="120" required aria-label="Playlist name"><button class="btn" type="submit">Save</button></form></details>
+</header>
+{% if tracks %}
+<p class="sub" style="margin:0 0 .8rem">Drag rows or use the arrows to reorder.</p>
+<div class="tlist" role="list" data-tracklist data-sortable data-url-reorder="{% url 'playlists:reorder' playlist.pk %}" data-url-remove="{% url 'playlists:remove' playlist.pk %}">{% include "partials/_rows.html" with playlist=playlist %}</div>
+{% else %}
+<div class="empty"><h2>Empty playlist</h2><p>Use the “⋯” menu on any track, or “Add to playlist” on an album, to fill it.</p>
+  <div class="btn-row" style="justify-content:center"><a class="btn" href="{% url 'music:library' %}">Browse library</a></div></div>
+{% endif %}
+{% endblock %}

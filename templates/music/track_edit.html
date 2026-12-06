@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Edit track · VELVET BLUE{% endblock %}
+{% block page_id %}track-edit{% endblock %}
+{% block content %}
+<header class="phead" data-reveal><p class="eyebrow">Edit track</p><h1 class="hero" data-echo="Edit" style="font-size:clamp(2.6rem,7vw,5.5rem)">{{ track.title }}</h1>
+  <p class="sub">{{ track.format|upper }}{% if track.bitrate %} · {{ track.bitrate }} kbps{% endif %}{% if track.lyrics %} · lyrics attached{% else %} · no lyrics{% endif %}{% if track.video %} · personal video{% endif %}</p></header>
+<form method="post" enctype="multipart/form-data" class="panelbox" style="max-width:640px">{% csrf_token %}
+  {% include "partials/_form.html" %}
+  <fieldset class="vv" data-vv-editor data-max-mb="{{ max_video_mb }}">
+    <legend class="stitle">Personal music video</legend>
+    <p class="help"><a href="{% url 'music:visuals' %}">Open the visuals library</a> to preview, replace, remove or permanently delete videos.</p>
+    <p class="help">A portrait video (MP4 or WebM, ideally 9:16) shown in Now Playing instead of the square cover. Its sound is never used: the song's own audio always plays. It loops until the song ends.</p>
+    {% if track.video %}
+    <div class="vv__current" data-vv-current>
+      <video class="vv__preview" controls muted playsinline preload="metadata" src="{{ track.video_url }}" aria-label="Current personal video"></video>
+      <p class="vv__meta"><b>Attached</b> · {{ track.video_summary }}</p>
+    </div>
+    {% else %}
+    <p class="vv__meta" data-vv-none>No video attached. This track shows its normal album artwork.</p>
+    {% endif %}
+    <div class="field">
+      <label for="{{ form.video.id_for_label }}">{% if track.video %}Replace video{% else %}Choose video{% endif %}</label>
+      <input type="file" name="video" id="{{ form.video.id_for_label }}" accept="video/mp4,video/webm,.mp4,.webm" data-vv-input>
+      {% for e in form.video.errors %}<p class="err">{{ e }}</p>{% endfor %}
+      <p class="vv__meta" data-vv-info aria-live="polite"></p>
+      <video class="vv__preview" data-vv-new controls muted playsinline preload="metadata" hidden aria-label="Preview of the selected video"></video>
+    </div>
+    {% if track.video %}<label class="check"><input type="checkbox" name="remove_video" id="id_remove_video"> Remove from this song (the file stays in your <a href="{% url 'music:visuals' %}">visuals library</a>; the artwork is shown again)</label>{% endif %}
+  </fieldset>
+  <div class="btn-row"><button class="btn" type="submit">Save</button><a class="btn btn--ghost" href="{% url 'music:library' %}">Cancel</a></div>
+</form>
+<form method="post" action="{% url 'music:track_delete' track.pk %}" class="panelbox" style="max-width:640px" data-track-id="{{ track.pk }}" data-dlg
+  data-dlg-title="Remove “{{ track.title }}” from your library?" data-dlg-body="The song disappears from your library, playlists and favourites. The music file and its artwork, lyrics and personal video are NOT deleted from storage; your listening history keeps its record." data-dlg-ok="Remove from library">{% csrf_token %}
+  <h2>Remove from library</h2><p class="sub" style="margin:0 0 1rem">Takes the song out of VELVET BLUE but keeps every file on disk. Nothing is deleted permanently.</p>
+  <button class="btn btn--ghost" type="submit"><svg class="ico"><use href="#i-trash"/></svg>Remove from library</button>
+</form>
+<form method="post" action="{% url 'music:track_destroy' track.pk %}" class="panelbox" style="max-width:640px" data-track-id="{{ track.pk }}" data-dlg data-dlg-danger
+  data-dlg-title="Permanently delete “{{ track.title }}”?" data-dlg-body="The music file of this song will be erased from storage and cannot be recovered. It is removed from your library, playlists and favourites; listening history keeps its record. If it is playing right now, playback stops."
+  data-dlg-ok="Delete permanently"{% if track.video %} data-dlg-check="Also permanently delete its personal video file (kept by default)"{% endif %}>{% csrf_token %}
+  <input type="hidden" name="confirm" value="1">{% if track.video %}<input type="hidden" name="delete_visual" value="0" data-dlg-hidden>{% endif %}
+  <h2>Permanently delete music file</h2><p class="sub" style="margin:0 0 1rem">Erases the audio file from local storage. You will be asked to confirm.</p>
+  <button class="btn btn--danger" type="submit"><svg class="ico"><use href="#i-trash"/></svg>Delete music file permanently…</button>
+</form>
+{% endblock %}

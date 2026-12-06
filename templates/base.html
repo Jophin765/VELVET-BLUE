@@ -1,0 +1,217 @@
+{% extends "base_root.html" %}
+{% load static %}
+{% block body %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 4.5v15l11-7.5zM18 4h2.5v16H18z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 4.5v15L8 12zM3.5 4H6v16H3.5z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.3 1 4.5 3l2 4c1.2 2 2.5 3 4.5 3H21M3 17h3.5c1.2 0 2.2-.4 3-1.2M13 8.2C14 7.4 15 7 16.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></symbol>
+<symbol id="i-repeat1" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3M11 10l1.5-1v6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.4 4.4 0 0112 7.3a4.4 4.4 0 018 2.6c0 5.8-8 10.6-8 10.6z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h8M17 14v6l5-3z"/></symbol>
+<symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h8M5 20h5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M5 10V5h5M19 10V5h-5M5 14v5h5M19 14v5h-5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3.2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+<symbol id="i-viz" viewBox="0 0 24 24"><path d="M5 18V9M9 18V5M13 18v-8M17 18V7M21 18v-5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#page">Skip to content</a>
+<div class="bgfx" aria-hidden="true">
+  <video id="bgvideo" class="bgvideo" muted loop playsinline autoplay preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" poster="{% static 'video/persona3-poster.jpg' %}" data-src="{% static 'video/persona-3-reload-dark-hour-silence-3840x2160.mp4' %}" data-src-lite="{% static 'video/persona-3-reload-dark-hour-silence-1080p.mp4' %}"></video>
+  <i class="bgshade"></i><i class="glow"></i>
+  <svg class="clock" viewBox="-200 -200 400 400" fill="none" stroke="currentColor"><circle r="190" stroke-width="1.5"/><circle r="176" stroke-width="10" stroke-dasharray="1.6 16.9"/><circle r="140" stroke-width="1"/><path d="M0-190V-118M190 0H118M0 190V118M-190 0H-118" stroke-width="3"/></svg>
+  <i class="vig"></i>
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="loadbar" aria-hidden="true"></div>
+
+<button class="menu-btn" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu (B)"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+<div id="edge" aria-hidden="true"></div>
+<div id="navscrim" hidden></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="{% url 'player:home' %}">VELVET <b>BLUE</b></a>
+  <ul>
+    <li style="--i:0;--fs:66;--ox:0;--sk:-6deg;--sy:10deg;--len:4"><a class="p3-row" href="{% url 'player:home' %}" data-nav="exact" data-nav-home><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Home">Home</span></span></a></li>
+    <li style="--i:1;--fs:54;--ox:18;--sk:-11deg;--sy:-10deg;--len:7"><a class="p3-row" href="{% url 'music:library' %}" data-nav="exact"><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Library">Library</span></span></a></li>
+    <li style="--i:2;--fs:56;--ox:6;--sk:0deg;--sy:-4deg;--len:6"><a class="p3-row" href="{% url 'music:albums' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Albums">Albums</span></span></a></li>
+    <li style="--i:3;--fs:60;--ox:14;--sk:-3deg;--sy:5deg;--len:7"><a class="p3-row" href="{% url 'music:artists' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Artists">Artists</span></span></a></li>
+    <li style="--i:4;--fs:52;--ox:8;--sk:-4deg;--sy:7deg;--len:9"><a class="p3-row" href="{% url 'playlists:list' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Playlists">Playlists</span></span></a></li>
+    <li style="--i:5;--fs:58;--ox:16;--sk:-8deg;--sy:-6deg;--len:10"><a class="p3-row" href="{% url 'music:favourites' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Favourites">Favourites</span></span></a></li>
+    <li style="--i:6;--fs:56;--ox:4;--sk:-5deg;--sy:5deg;--len:7"><a class="p3-row" href="{% url 'insights:history' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="History">History</span></span></a></li>
+    <li style="--i:7;--fs:60;--ox:12;--sk:-9deg;--sy:-7deg;--len:10"><a class="p3-row" href="{% url 'insights:stats' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Statistics">Statistics</span></span></a></li>
+    <li style="--i:8;--fs:50;--ox:6;--sk:-5deg;--sy:4deg;--len:6"><a class="p3-row" href="{% url 'music:upload' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Upload">Upload</span></span></a></li>
+    <li style="--i:9;--fs:56;--ox:16;--sk:-7deg;--sy:-5deg;--len:7"><a class="p3-row" href="{% url 'profile:index' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Profile">Profile</span></span></a></li>
+    <li style="--i:10;--fs:54;--ox:10;--sk:-9deg;--sy:-8deg;--len:8"><a class="p3-row" href="{% url 'player:settings' %}" data-nav><span class="p3-skew"><i class="p3-tri"></i><i class="p3-hl"></i><span class="p3-lbl" data-t="Settings">Settings</span></span></a></li>
+  </ul>
+  <div class="nav__foot">
+    <form method="post" action="{% url 'accounts:logout' %}" data-no-pjax>{% csrf_token %}
+      <button class="navbtn" type="submit"><span>Sign out</span></button>
+    </form>
+    <p class="nav__me">{% if me %}<img src="{{ me.avatar }}" alt="" width="28" height="28" data-nav-avatar> <span data-nav-name>{{ me.name }}</span>{% else %}{{ request.user.get_username }}{% endif %}</p>
+  </div>
+  <div class="p3-hint" aria-hidden="true"><div><kbd>&uarr;&darr;</kbd>Navigate</div><div><kbd>&crarr;</kbd>Confirm</div><div><kbd>Esc</kbd>Close</div></div>
+</nav>
+
+<main id="page" tabindex="-1" data-page="{% block page_id %}{% endblock %}">
+  <div class="walletbox" aria-hidden="true"><b>{{ lib_count }}</b><i>tracks in library</i></div>
+  {% if messages %}<ul data-flash hidden>{% for m in messages %}<li data-level="{{ m.level_tag }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<div class="hud" aria-hidden="true"><b class="hud__page" id="hud-page">Home</b><span class="hud__cmd">Command</span>
+  <span class="hud__keys"><kbd>B</kbd>Menu <kbd>N</kbd>Now Playing <kbd class="wide">Space</kbd>Play</span></div>
+
+<footer class="bar" id="bar" aria-label="Player">
+  <div class="now">
+    <button type="button" class="now__open" data-ctl="open-np" aria-label="Open now playing">
+      <img class="now__art" data-bind="thumb" src="{% static 'images/cover.svg' %}" width="56" height="56" alt="">
+      <span class="now__t"><b data-bind="title">Nothing playing</b><span data-bind="artist">Choose a track to begin</span></span>
+    </button>
+    <button class="iconbtn" type="button" data-ctl="fav" aria-pressed="false" aria-label="Favourite"><svg class="ico"><use href="#i-heart"/></svg></button>
+  </div>
+  <div class="ctl">
+    <div class="ctl__row">
+      <button class="iconbtn" type="button" data-ctl="shuffle" aria-label="Shuffle"><svg class="ico"><use href="#i-shuffle"/></svg></button>
+      <button class="iconbtn" type="button" data-ctl="prev" aria-label="Previous"><svg class="ico ico--fill"><use href="#i-prev"/></svg></button>
+      <button class="playbtn" type="button" data-ctl="play" aria-label="Play"><svg class="ico ico--fill i-play"><use href="#i-play"/></svg><svg class="ico ico--fill i-pause"><use href="#i-pause"/></svg></button>
+      <button class="iconbtn" type="button" data-ctl="next" aria-label="Next"><svg class="ico ico--fill"><use href="#i-next"/></svg></button>
+      <button class="iconbtn" type="button" data-ctl="repeat" aria-label="Repeat"><svg class="ico i-repeat"><use href="#i-repeat"/></svg><svg class="ico i-repeat1"><use href="#i-repeat1"/></svg></button>
+    </div>
+    <div class="seek"><span data-bind="cur">0:00</span><input type="range" data-ctl="seek" min="0" max="1000" value="0" step="1" aria-label="Seek"><span data-bind="dur">0:00</span></div>
+  </div>
+  <div class="vol">
+    <button class="iconbtn" type="button" data-ctl="open-lyrics" aria-label="Lyrics"><svg class="ico"><use href="#i-lyrics"/></svg></button>
+    <button class="iconbtn" type="button" data-ctl="open-queue" aria-label="Queue"><svg class="ico"><use href="#i-queue"/></svg></button>
+    <button class="iconbtn" type="button" data-ctl="mute" aria-label="Mute"><svg class="ico i-vol"><use href="#i-vol"/></svg><svg class="ico i-mute"><use href="#i-mute"/></svg></button>
+    <input type="range" data-ctl="volume" min="0" max="100" value="70" aria-label="Volume">
+    <button class="iconbtn" type="button" data-ctl="open-np" aria-label="Open now playing"><svg class="ico"><use href="#i-expand"/></svg></button>
+  </div>
+  <div class="seek seek--mini"><input type="range" data-ctl="seek" min="0" max="1000" value="0" step="1" aria-label="Seek"></div>
+</footer>
+
+<section class="np" id="np" role="dialog" aria-modal="true" aria-label="Now playing" aria-hidden="true">
+  <div class="np__bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="stripe s1"></i><i class="stripe s2"></i></div>
+  <div class="np__top"><span class="tag">Now playing</span>
+    <button class="iconbtn" type="button" data-ctl="close-np" aria-label="Close now playing"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="np__inner">
+    <div class="np__vstage" id="np-vstage" aria-label="Personal music video"><video id="np-video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+    <div class="np__main">
+      <div class="np__modes" role="tablist" aria-label="Now playing display">
+        <button class="tab" type="button" role="tab" data-npmode="artwork" aria-selected="true">Artwork</button>
+        <button class="tab" type="button" role="tab" data-npmode="video" aria-selected="false" disabled title="This track has no personal video">Video</button>
+        <button class="tab" type="button" role="tab" data-npmode="viz" aria-selected="false">Visualizer</button>
+      </div>
+      <div class="np__stage" id="np-stage"><img class="np__art" id="np-art" src="{% static 'images/cover.svg' %}" alt=""></div>
+      <h2 class="np__title" id="np-title" data-echo="">Nothing playing</h2>
+      <p class="np__meta"><b id="np-artist"></b><span id="np-album"></span></p>
+      <canvas id="viz" aria-hidden="true"></canvas>
+      <div class="np__ctl">
+        <div class="seek"><span data-bind="cur">0:00</span><input type="range" data-ctl="seek" min="0" max="1000" value="0" step="1" aria-label="Seek"><span data-bind="dur">0:00</span></div>
+        <div class="ctl__row">
+          <button class="iconbtn" type="button" data-ctl="fav" aria-pressed="false" aria-label="Favourite"><svg class="ico"><use href="#i-heart"/></svg></button>
+          <button class="iconbtn" type="button" data-ctl="shuffle" aria-label="Shuffle"><svg class="ico"><use href="#i-shuffle"/></svg></button>
+          <button class="iconbtn" type="button" data-ctl="prev" aria-label="Previous"><svg class="ico ico--fill"><use href="#i-prev"/></svg></button>
+          <button class="playbtn" type="button" data-ctl="play" aria-label="Play"><svg class="ico ico--fill i-play"><use href="#i-play"/></svg><svg class="ico ico--fill i-pause"><use href="#i-pause"/></svg></button>
+          <button class="iconbtn" type="button" data-ctl="next" aria-label="Next"><svg class="ico ico--fill"><use href="#i-next"/></svg></button>
+          <button class="iconbtn" type="button" data-ctl="repeat" aria-label="Repeat"><svg class="ico i-repeat"><use href="#i-repeat"/></svg><svg class="ico i-repeat1"><use href="#i-repeat1"/></svg></button>
+          <button class="iconbtn" type="button" data-ctl="viz-style" aria-label="Change visualizer style"><svg class="ico"><use href="#i-viz"/></svg></button>
+          <button class="iconbtn" type="button" data-ctl="open-fx" aria-label="Open Sound Lab"><svg class="ico"><use href="#i-sliders"/></svg></button>
+        </div>
+        <div class="vol" style="justify-content:center"><button class="iconbtn" type="button" data-ctl="mute" aria-label="Mute"><svg class="ico i-vol"><use href="#i-vol"/></svg><svg class="ico i-mute"><use href="#i-mute"/></svg></button><input type="range" data-ctl="volume" min="0" max="100" value="70" aria-label="Volume"></div>
+      </div>
+    </div>
+    <div class="np__side">
+      <div class="tabs" role="tablist" aria-label="Lyrics and queue">
+        <button class="tab" role="tab" type="button" id="tab-lyrics" data-tab="lyrics" aria-selected="true" aria-controls="panel-lyrics">Lyrics</button>
+        <button class="tab" role="tab" type="button" id="tab-queue" data-tab="queue" aria-selected="false" aria-controls="panel-queue">Queue</button>
+        <button class="tab" role="tab" type="button" id="tab-fx" data-tab="fx" aria-selected="false" aria-controls="panel-fx">Sound Lab</button>
+      </div>
+      <div style="position:relative;flex:1;min-height:0;display:flex;flex-direction:column">
+        <div class="panel" id="panel-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" tabindex="0"></div>
+        <div class="panel" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue" tabindex="0" hidden></div>
+        <div class="panel" id="panel-fx" role="tabpanel" aria-labelledby="tab-fx" tabindex="0" hidden>
+          <div class="fx">
+            <div class="fx__head">
+              <h3>Velvet Sound Lab</h3>
+              <label class="fx__switch"><input type="checkbox" id="fx-on" role="switch"><span>Effects</span></label>
+            </div>
+            <p class="fx__state" id="fx-state" data-on="0">Bypassed — normal playback.</p>
+            <div class="fx__ctl">
+              <label for="fx-bass">Bass boost</label><output id="fx-bass-out" for="fx-bass">0 dB</output>
+              <input type="range" id="fx-bass" min="0" max="9" step="0.5" value="0">
+            </div>
+            <div class="fx__ctl">
+              <label for="fx-wet">Reverb amount</label><output id="fx-wet-out" for="fx-wet">0%</output>
+              <input type="range" id="fx-wet" min="0" max="100" step="1" value="0">
+            </div>
+            <div class="fx__ctl">
+              <label for="fx-size">Reverb space</label><output id="fx-size-out" for="fx-size">50%</output>
+              <input type="range" id="fx-size" min="0" max="100" step="1" value="50">
+            </div>
+            <div class="fx__row">
+              <label class="fx__switch" for="fx-slow"><input type="checkbox" id="fx-slow"><span>Slowed + Reverb</span></label>
+            </div>
+            <p class="fx__hint">Slowed uses the playback rate, so pitch falls with the speed; there is no separate pitch shifter. Effects are off by default and bypassed playback is unchanged. A safety limiter at the end of the effects chain holds back peaks that would otherwise clip; it does nothing below full scale and is removed entirely when effects are bypassed.</p>
+            <button class="btn btn--ghost" type="button" id="fx-reset">Reset effects</button>
+          </div>
+        </div>
+        <button class="btn btn--ghost resync" type="button" id="resync" hidden>Resume sync</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<dialog id="dlg-playlist" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">Add to playlist</h2>
+  <div class="plist" id="plist"></div>
+  <form id="plist-new" class="inline"><input name="name" placeholder="New playlist name" maxlength="120" required aria-label="New playlist name"><button class="btn" type="submit">Create</button></form>
+  <div class="btn-row"><button class="btn btn--ghost" type="button" data-close>Close</button></div>
+</dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="velvet-egg" class="egg" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Hidden Velvet Blue clip">
+  <video id="velvet-egg-video" class="egg__video" playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="{{ egg_video }}"></video>
+  <p class="egg__note" hidden>The clip is unavailable.</p>
+  <p class="egg__hint">Click anywhere or press <kbd>Esc</kbd> to close</p>
+</div>
+<div id="wipe" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><i class="intro__light"></i><div class="intro__logo"><span class="intro__w" data-split>Velvet</span><span class="intro__w intro__w--b" data-split>Blue</span><i class="intro__sweep"></i></div></div>
+<audio id="vb-audio" preload="metadata"></audio>
+{{ boot|json_script:"vb-boot" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/gsap.min.js' %}"></script>
+<script src="{% static 'vendor/ScrollTrigger.min.js' %}"></script>
+<script src="{% static 'js/pure.js' %}"></script>
+<script src="{% static 'js/core.js' %}"></script>
+<script src="{% static 'js/player.js' %}"></script>
+<script src="{% static 'js/visualizer.js' %}"></script>
+<script src="{% static 'js/soundlab.js' %}"></script>
+<script src="{% static 'js/particles.js' %}"></script>
+<script src="{% static 'js/bg.js' %}"></script>
+<script src="{% static 'js/visuals.js' %}"></script>
+<script src="{% static 'js/tracker.js' %}"></script>
+<script src="{% static 'js/confirm.js' %}"></script>
+<script src="{% static 'js/charts.js' %}"></script>
+<script src="{% static 'js/insights.js' %}"></script>
+<script src="{% static 'js/egg.js' %}"></script>
+<script src="{% static 'js/ui.js' %}"></script>
+<script src="{% static 'js/pages.js' %}"></script>
+<script src="{% static 'js/router.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% endblock %}

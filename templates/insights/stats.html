@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Statistics · VELVET BLUE{% endblock %}
+{% block page_id %}stats{% endblock %}
+{% block content %}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Your listening</p>
+  <h1 class="hero" data-echo="Statistics" style="--len:10">Statistics</h1>
+  <p class="sub" data-stats-sub>Calculated from your actual listening history.</p>
+</header>
+<div class="tabs stats__ranges" role="tablist" aria-label="Time range" data-reveal>
+  {% for key, label in ranges %}<button class="tab" type="button" role="tab" data-range="{{ key }}" aria-selected="{% if key == '7d' %}true{% else %}false{% endif %}">{{ label }}</button>{% endfor %}
+</div>
+<div data-stats-empty class="empty" hidden><h2>No listening data in this period</h2><p>Play something and come back: every number on this page comes from what you actually listened to.</p></div>
+<div data-stats-body>
+  <section class="stats__cards" aria-label="Totals">
+    <div class="stat"><b data-s="total">–</b><span>Total listening time</span></div>
+    <div class="stat"><b data-s="sessions">–</b><span>Listening sessions</span></div>
+    <div class="stat"><b data-s="played">–</b><span>Songs played</span></div>
+    <div class="stat"><b data-s="unique">–</b><span>Unique songs</span></div>
+    <div class="stat"><b data-s="avg">–</b><span>Average per day</span></div>
+    <div class="stat"><b data-s="longest">–</b><span>Longest session</span></div>
+  </section>
+  <section class="stats__grid">
+    <div class="panelbox stats__chart">
+      <div class="stats__head"><h2 class="stitle">Listening activity</h2>
+        <div class="tabs" role="tablist" aria-label="Chart grouping"><button class="tab" role="tab" type="button" data-group="daily" aria-selected="true">Daily</button><button class="tab" role="tab" type="button" data-group="weekly" aria-selected="false">Weekly</button><button class="tab" role="tab" type="button" data-group="monthly" aria-selected="false">Monthly</button></div></div>
+      <div class="chart" data-chart="activity"></div>
+    </div>
+    <div class="panelbox stats__chart">
+      <div class="stats__head"><h2 class="stitle">By hour of day</h2></div>
+      <div class="chart" data-chart="hourly"></div>
+      <p class="sub" data-hourly-note></p>
+    </div>
+    <div class="panelbox stats__genres">
+      <div class="stats__head"><h2 class="stitle">Genre analytics</h2></div>
+      <div class="genres"><div class="donut" data-chart="donut"></div><ul class="legend" data-legend></ul></div>
+    </div>
+    <div class="panelbox"><h2 class="stitle">Highlights</h2><dl class="hl" data-highlights></dl></div>
+    <div class="panelbox"><h2 class="stitle">Top tracks</h2><ol class="top" data-top="songs"></ol></div>
+    <div class="panelbox"><h2 class="stitle">Favourite artists</h2><ol class="top" data-top="artists"></ol></div>
+  </section>
+</div>
+{% endblock %}

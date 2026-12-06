@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}History · VELVET BLUE{% endblock %}
+{% block page_id %}history{% endblock %}
+{% block content %}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Archive</p>
+  <h1 class="hero" data-echo="History" style="--len:7">History</h1>
+  <p class="sub" data-hist-sub>Everything you have listened to in VELVET BLUE, newest first.</p>
+</header>
+<form class="toolbar hist__bar" data-hist-form role="search" aria-label="Filter history" data-reveal>
+  <input type="search" name="q" placeholder="Search title, artist or album" aria-label="Search history" autocomplete="off">
+  <label class="hist__f">From <input type="date" name="from"></label>
+  <label class="hist__f">To <input type="date" name="to"></label>
+  <select name="artist" aria-label="Filter by artist"><option value="">All artists</option></select>
+  <select name="genre" aria-label="Filter by genre"><option value="">All genres</option></select>
+  <button class="btn btn--ghost" type="button" data-hist-reset>Reset</button>
+  <button class="btn btn--danger" type="button" data-hist-clear>Clear all history</button>
+</form>
+<div class="hist" data-hist-list aria-live="polite"></div>
+<div class="btn-row" style="margin-top:1rem"><button class="btn btn--ghost" type="button" data-hist-more hidden>Load more</button></div>
+{% endblock %}

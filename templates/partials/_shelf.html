@@ -1,0 +1,16 @@
+{% if items %}
+<h2 class="stitle" data-reveal id="shelf-{{ key }}">{{ title }}</h2>
+<div class="shelf" data-shelf="{{ key }}" role="list" aria-labelledby="shelf-{{ key }}">
+  {% for t in items %}
+  <div class="tcard" data-id="{{ t.id }}" role="listitem">
+    <button class="tcard__hit" type="button" data-act="card-play" aria-label="Play {{ t.title }} by {{ t.artist.label }}">
+      <span class="card__art"><img src="{{ t.thumb_url }}" width="168" height="168" loading="lazy" decoding="async" alt=""></span>
+      <span class="card__t" title="{{ t.title }}">{{ t.title }}</span>
+      <span class="card__s{% if t.artist.is_unknown %} missing{% endif %}" title="{{ t.artist.label }}">{{ t.artist.label }}</span>
+    </button>
+    <button class="iconbtn tcard__menu" type="button" data-act="menu" aria-haspopup="menu"
+            aria-label="More actions for {{ t.title }}"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-more"/></svg></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

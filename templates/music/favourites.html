@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Favourites · VELVET BLUE{% endblock %}
+{% block page_id %}favourites{% endblock %}
+{% block content %}
+{{ tracks_json|json_script:"page-tracks" }}
+<header class="phead" data-reveal>
+  <p class="eyebrow">Loved</p>
+  <h1 class="hero" data-echo="Favourites" style="--len:10">Favourites</h1>
+  <p class="sub">{{ tracks|length }} track{{ tracks|length|pluralize }} · {{ total_duration }}</p>
+</header>
+{% if tracks %}
+<div class="btn-row" style="margin:0 0 1rem" data-reveal>
+  <button class="btn" type="button" data-act="play-all"><svg class="ico ico--fill"><use href="#i-play"/></svg>Play all</button>
+  <button class="btn btn--ghost" type="button" data-act="shuffle-all"><svg class="ico"><use href="#i-shuffle"/></svg>Shuffle</button>
+</div>
+<div class="tlist" role="list" data-tracklist>{% include "partials/_rows.html" %}</div>
+{% else %}
+<div class="empty"><h2>No favourites yet</h2><p>Tap the heart on any track to keep it here.</p></div>
+{% endif %}
+{% endblock %}

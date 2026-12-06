@@ -1,0 +1,12 @@
+{% extends "base_bare.html" %}
+{% block title %}Create account · VELVET BLUE{% endblock %}
+{% block bare %}
+<main class="bare"><div class="authbox" data-auth>
+  <p class="eyebrow">Join</p><h1>Create account</h1>
+  <form method="post">{% csrf_token %}
+    {% include "partials/_form.html" %}
+    <button class="btn" type="submit">Create</button>
+  </form>
+  <p class="alt">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+</div></main>
+{% endblock %}

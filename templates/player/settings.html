@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Settings · VELVET BLUE{% endblock %}
+{% block page_id %}settings{% endblock %}
+{% block content %}
+<header class="phead" data-reveal><p class="eyebrow">Preferences</p><h1 class="hero" data-echo="Settings" style="--len:8">Settings</h1></header>
+
+<form method="post" class="panelbox" style="max-width:640px" data-reveal>{% csrf_token %}
+  <h2>Appearance &amp; playback</h2>
+  {% include "partials/_form.html" %}
+  <button class="btn" type="submit">Save settings</button>
+</form>
+
+<section class="panelbox" style="max-width:640px" data-reveal>
+  <h2>Audio quality</h2>
+  <div class="kv">
+    <span>Tracks</span><b>{{ stats.n }} · {{ stats.mb }} MB · {{ stats.time }}</b>
+    <span>Formats</span><b>{% for f in stats.formats %}{{ f.format|upper }} ×{{ f.n }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</b>
+    <span>Highest bitrate</span><b>{% if stats.max_bitrate %}{{ stats.max_bitrate }} kbps{% else %}—{% endif %}</b>
+    <span>Highest sample rate</span><b>{% if stats.max_rate %}{{ stats.max_rate }} Hz{% else %}—{% endif %}</b>
+  </div>
+  <p class="help" style="margin-top:.8rem">Files are streamed exactly as uploaded — nothing is re-encoded. Lossless formats (FLAC, WAV) play in current Chrome, Edge, Firefox and Safari; very old browsers may not decode FLAC or OGG.</p>
+</section>
+
+<section class="panelbox" style="max-width:640px" data-reveal>
+  <h2>Library management</h2>
+  <form method="post" action="{% url 'player:cleanup' %}" class="inline">{% csrf_token %}
+    <button class="btn btn--ghost" type="submit">Check library &amp; remove missing files</button></form>
+  <form method="post" action="{% url 'player:retag' %}" class="inline" style="margin-top:.8rem">{% csrf_token %}
+    <button class="btn btn--ghost" type="submit">Re-read tags from files</button></form>
+  <p class="help">Fills in missing artist, album, artwork and year from the tags inside your files. It never overwrites details you edited.</p>
+  <form method="post" action="{% url 'player:purge' %}" style="margin-top:1.2rem" data-confirm="This permanently deletes every track you uploaded. Continue?">{% csrf_token %}
+    <div class="field"><label for="confirm">Remove everything — type DELETE to confirm</label><input id="confirm" name="confirm" autocomplete="off"></div>
+    <button class="btn btn--danger" type="submit">Remove all tracks</button></form>
+</section>
+
+<section class="panelbox" style="max-width:640px" data-reveal>
+  <h2>Keyboard shortcuts</h2>
+  <div class="keys">
+    <p><kbd>Space</kbd> Play / pause</p><p><kbd>←</kbd> <kbd>→</kbd> Seek 5 s</p>
+    <p><kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Previous / next</p><p><kbd>↑</kbd> <kbd>↓</kbd> Volume</p>
+    <p><kbd>M</kbd> Mute</p><p><kbd>S</kbd> Shuffle</p><p><kbd>R</kbd> Repeat</p><p><kbd>F</kbd> Favourite</p>
+    <p><kbd>N</kbd> Now playing</p><p><kbd>B</kbd> Menu</p><p><kbd>Esc</kbd> Close</p><p><kbd>/</kbd> Search library</p>
+  </div>
+</section>
+
+<section class="panelbox" style="max-width:640px" data-reveal>
+  <h2>About</h2>
+  <div class="kv"><span>Application</span><b>VELVET BLUE 1.0</b><span>Signed in as</span><b>{{ request.user.get_username }}</b>
+  <span>Max upload</span><b>{{ max_upload }} MB per file</b></div>
+  <p class="help" style="margin-top:.8rem">An original, fan-inspired design. No game assets, logos or music are used.</p>
+</section>
+{% endblock %}
